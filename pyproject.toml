@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "entropy-auditor"
+version = "1.0.0"
+description = "Audits source code for hardcoded secrets AND weak/predictable randomness sources — not just regex-matched keys."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ashwin N" }]
+keywords = [
+    "security", "secrets-detection", "entropy", "static-analysis",
+    "sast", "randomness", "prng", "csprng", "appsec", "devsecops",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+entropy-auditor = "entropy_auditor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/AshwinNHacker/entropy-auditor"
+Issues = "https://github.com/AshwinNHacker/entropy-auditor/issues"
+
+[tool.setuptools.packages.find]
+include = ["entropy_auditor*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
